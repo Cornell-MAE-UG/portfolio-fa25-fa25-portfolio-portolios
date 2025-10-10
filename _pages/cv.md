@@ -1,6 +1,6 @@
 ---
 layout: default
-title: <Your Name> - Curriculum Vitae
+title: Spencer Hwang-Geddes - Curriculum Vitae
 permalink: /cv/
 ---
 ## Curriculum Vitae
