@@ -1,6 +1,6 @@
 ---
 layout: default
-title: <Your Name> - Portfolio
+title: Spencer Hwang-Geddes - Portfolio
 permalink: /projects/
 ---
 
