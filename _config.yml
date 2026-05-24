@@ -8,19 +8,19 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : Your Name
+title                    : David Almeida
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
-name                     : Your Name
-description              : Your Name - Projects and CV 
-baseurl                  : "" # Set this to your repo name 
+name                     : David Almeida
+description              : David Almeida - Projects and CV 
+baseurl                  : "/fa25-portfolio-dja233/" # Set this to your repo name 
 
 # Theme and Style
 theme: jekyll-theme-minimal
 color_scheme: light # light/default, dark, or aqua
 
 sass:
-  style: compressed
+  style: expanded
 
 # Outputting
 permalink: /:categories/:title/
