@@ -8,12 +8,12 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : Your Name
+title                    : Joshua Baker
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
-name                     : Your Name
-description              : Your Name - Projects and CV 
-baseurl                  : "" # Set this to your repo name 
+name                     : Joshua Baker
+description              : Joshua Baker - Projects and CV
+baseurl                  : "/fa25-portfolio-jwbaker027/"
 
 # Theme and Style
 theme: jekyll-theme-minimal
