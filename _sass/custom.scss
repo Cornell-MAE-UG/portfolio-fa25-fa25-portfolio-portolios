@@ -1,7 +1,7 @@
 // Default to light theme
-$primary-color: #3a3f58;
-$background-color: #f7f8fa;
-$text-color: #333;
+$primary-color: #ef5d9c;
+$background-color: #f9b4d2;
+$text-color: #000000;
 
 // Set theme colors based on the color_scheme variable
 @if $color_scheme == 'dark' {
@@ -29,7 +29,7 @@ h1 {
 }
 
 body {
-  font-family: "Open Sans", 'Montserrat', 'Helvetica Neue' sans-serif;
+  font-family: "Open Sans", 'Montserrat', 'Helvetica Neue', sans-serif;
   line-height: 1.6;
   background-color: $background-color;
   color: $text-color;

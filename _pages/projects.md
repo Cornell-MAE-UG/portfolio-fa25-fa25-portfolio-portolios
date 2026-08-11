@@ -1,6 +1,6 @@
 ---
 layout: default
-title: <Your Name> - Portfolio
+title: Chris Guillen - Portfolio
 permalink: /projects/
 ---
 
