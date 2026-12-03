@@ -8,12 +8,12 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : Your Name
+title                    : Ash Puri
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
-name                     : Your Name
-description              : Your Name - Projects and CV 
-baseurl                  : "" # Set this to your repo name 
+name                     : Ash Puri
+description              : Ash Puri - Projects and CV 
+baseurl                  : "fa25-portfolio-ap4224"
 
 # Theme and Style
 theme: jekyll-theme-minimal
