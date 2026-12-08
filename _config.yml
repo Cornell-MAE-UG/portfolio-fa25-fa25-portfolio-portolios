@@ -8,16 +8,17 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : Your Name
+title                    : Asher Ciardiello
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
-name                     : Your Name
-description              : Your Name - Projects and CV 
-baseurl                  : "" # Set this to your repo name 
+name                     : Asher Ciardiello
+description              : Asher Ciardiello - Projects and CV 
+url: "https://cornell-mae-ug.github.io"
+baseurl                  : "/fa25-portfolio-agc971011"
 
 # Theme and Style
 theme: jekyll-theme-minimal
-color_scheme: light # light/default, dark, or aqua
+color_scheme: default
 
 sass:
   style: compressed

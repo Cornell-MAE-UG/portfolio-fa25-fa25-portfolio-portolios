@@ -1,0 +1,331 @@
+---
+layout: default
+title: Coil and Air Spring Quarter-Car Suspension
+description: MAE 3260 comparison of coil and sealed air springs using a two-degree-of-freedom quarter-car model
+image: /assets/images/quarter-car-suspension/quarter-car-model.png
+permalink: /projects/quarter-car-suspension/
+---
+
+{% assign figures = '/assets/images/quarter-car-suspension/' %}
+<link rel="stylesheet" href="{{ '/assets/css/quarter-car-suspension.css' | relative_url }}">
+<script type="module" src="{{ '/assets/js/quarter-car-suspension.js' | relative_url }}"></script>
+
+<article class="suspension-project">
+  <div class="suspension-hero">
+    <div class="suspension-hero-copy">
+      <p class="suspension-course">MAE 3260 System Dynamics · Fall 2026</p>
+      <h1>{{ page.title | replace: 'Quarter-Car', 'Quarter‑Car' }}</h1>
+      <p>We compared how coil and sealed air springs affect ride comfort, suspension travel, and tire load using state-space models and a shared road bump.</p>
+    </div>
+    <div class="suspension-hero-image">
+      <img src="{{ page.image | relative_url }}" alt="Two-degree-of-freedom quarter-car diagram with a body mass, wheel mass, and road input" width="1047" height="519">
+    </div>
+  </div>
+
+  <dl class="suspension-overview" aria-label="Original report highlights">
+    <div><dt>Baseline road bump</dt><dd>50 mm</dd></div>
+    <div><dt>Air spring RMS acceleration reduction</dt><dd>9.3%</dd></div>
+    <div><dt>Additional air spring travel</dt><dd>1.27 mm</dd></div>
+  </dl>
+
+  <nav class="suspension-nav" aria-label="Project sections">
+    <a href="#simulation">Interactive simulation</a>
+    <a href="#models">Mechanical models</a>
+    <a href="#report-results">Report results</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+
+  <section class="suspension-section" id="simulation" aria-labelledby="simulation-title">
+    <div class="suspension-section-heading">
+      <h2 id="simulation-title">Interactive Bump Simulation</h2>
+      <p>Both quarter cars start at rest and cross the same 0.20 s raised-cosine bump. The browser integrates the report’s coil and nonlinear air equations with a 0.5 ms time step.</p>
+    </div>
+    <noscript><p>Enable JavaScript to run the interactive simulation. The original report results are available below.</p></noscript>
+
+    <div data-suspension-simulation hidden>
+      <fieldset class="suspension-settings">
+        <legend>Bump and suspension settings</legend>
+        <div class="suspension-settings-grid">
+          <div class="suspension-setting">
+            <label for="suspension-height">Road bump height</label>
+            <output for="suspension-height" data-value="height">50 mm</output>
+            <input id="suspension-height" type="range" name="height" min="25" max="65" step="1" value="50">
+          </div>
+          <div class="suspension-setting">
+            <label for="suspension-damping">Damping coefficient</label>
+            <output for="suspension-damping" data-value="damping">1,000 N·s/m</output>
+            <input id="suspension-damping" type="range" name="damping" min="650" max="1600" step="10" value="1000">
+          </div>
+          <div class="suspension-setting">
+            <label for="suspension-stiffness">Coil spring stiffness</label>
+            <output for="suspension-stiffness" data-value="stiffness">16.00 kN/m</output>
+            <input id="suspension-stiffness" type="range" name="stiffness" min="12" max="20" step="0.25" value="16">
+          </div>
+          <div class="suspension-setting">
+            <label for="suspension-volume">Air chamber volume</label>
+            <output for="suspension-volume" data-value="volume">7.50 L</output>
+            <input id="suspension-volume" type="range" name="volume" min="5" max="10" step="0.25" value="7.5">
+          </div>
+        </div>
+        <p class="suspension-note">Damping applies to both systems. The air spring rate at equilibrium is <strong data-air-rate>11.603 kN/m</strong>.</p>
+      </fieldset>
+
+      <div class="suspension-playback">
+        <div class="suspension-actions" aria-label="Playback controls" role="group">
+          <button type="button" data-action="play">Play</button>
+          <button type="button" data-action="pause" disabled>Pause</button>
+          <button type="button" data-action="reset" aria-label="Reset to report settings">Reset</button>
+        </div>
+        <div class="suspension-timeline">
+          <label for="suspension-time">Simulation time</label>
+          <span data-clock>0.00 / 5.00 s</span>
+          <input id="suspension-time" type="range" min="0" max="5" step="0.001" value="0">
+        </div>
+        <p class="suspension-note">Playback at half speed. Changing a setting recalculates both responses.</p>
+      </div>
+
+      <div class="suspension-scenes" aria-label="Side-by-side quarter-car animations">
+        <div class="suspension-scene">
+          <h3><span class="suspension-key suspension-coil" aria-hidden="true"></span>Coil spring</h3>
+          <canvas data-scene="coil" role="img" aria-label="Animated coil spring quarter car responding to the shared road bump"></canvas>
+        </div>
+        <div class="suspension-scene">
+          <h3><span class="suspension-key suspension-air" aria-hidden="true"></span>Nonlinear air spring</h3>
+          <canvas data-scene="air" role="img" aria-label="Animated sealed air spring quarter car responding to the shared road bump"></canvas>
+        </div>
+      </div>
+
+      <div class="suspension-plots">
+        <div class="suspension-plot">
+          <h3 id="live-body">Body displacement <span>mm</span></h3>
+          <canvas data-plot="body" role="img" aria-labelledby="live-body" aria-describedby="live-body-values"></canvas>
+          <p class="suspension-live-readout" id="live-body-values">
+            <span><span class="suspension-key suspension-coil" aria-hidden="true"></span>Coil <strong data-current-coil>0.00</strong></span>
+            <span><span class="suspension-key suspension-air" aria-hidden="true"></span>Air <strong data-current-air>0.00</strong></span>
+          </p>
+        </div>
+        <div class="suspension-plot">
+          <h3 id="live-acceleration">Body acceleration <span>m/s²</span></h3>
+          <canvas data-plot="acceleration" role="img" aria-labelledby="live-acceleration" aria-describedby="live-acceleration-values"></canvas>
+          <p class="suspension-live-readout" id="live-acceleration-values">
+            <span><span class="suspension-key suspension-coil" aria-hidden="true"></span>Coil <strong data-current-coil>0.00</strong></span>
+            <span><span class="suspension-key suspension-air" aria-hidden="true"></span>Air <strong data-current-air>0.00</strong></span>
+          </p>
+        </div>
+        <div class="suspension-plot">
+          <h3 id="live-compression">Suspension compression <span>mm</span></h3>
+          <canvas data-plot="compression" role="img" aria-labelledby="live-compression" aria-describedby="live-compression-values"></canvas>
+          <p class="suspension-live-readout" id="live-compression-values">
+            <span><span class="suspension-key suspension-coil" aria-hidden="true"></span>Coil <strong data-current-coil>0.00</strong></span>
+            <span><span class="suspension-key suspension-air" aria-hidden="true"></span>Air <strong data-current-air>0.00</strong></span>
+          </p>
+        </div>
+        <div class="suspension-plot">
+          <h3 id="live-load">Total tire load <span>kN</span></h3>
+          <canvas data-plot="load" role="img" aria-labelledby="live-load" aria-describedby="live-load-values"></canvas>
+          <p class="suspension-live-readout" id="live-load-values">
+            <span><span class="suspension-key suspension-coil" aria-hidden="true"></span>Coil <strong data-current-coil>3.53</strong></span>
+            <span><span class="suspension-key suspension-air" aria-hidden="true"></span>Air <strong data-current-air>3.53</strong></span>
+          </p>
+        </div>
+      </div>
+      <p class="suspension-note">The shaded intervals mark the bump. Acceleration and tire load are plotted for the first 0.8 s, as in the report.</p>
+
+      <h3>Simulated Performance</h3>
+      <div class="suspension-table" tabindex="0" role="region" aria-label="Simulated performance comparison">
+        <table>
+          <caption data-run-caption>Live results at report baseline settings</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Coil spring</th><th scope="col">Nonlinear air</th></tr></thead>
+          <tbody>
+            <tr data-metric="displacementPeak"><th scope="row">Peak body displacement (mm)</th><td></td><td></td></tr>
+            <tr data-metric="accelerationPeak"><th scope="row">Peak body acceleration (m/s²)</th><td></td><td></td></tr>
+            <tr data-metric="accelerationRms"><th scope="row">RMS body acceleration (m/s²)</th><td></td><td></td></tr>
+            <tr data-metric="compressionPeak"><th scope="row">Peak suspension travel (mm)</th><td></td><td></td></tr>
+            <tr data-metric="minimumLoad"><th scope="row">Minimum total tire load (kN)</th><td></td><td></td></tr>
+            <tr data-metric="settlingTime"><th scope="row">Body settling after bump exit (s)</th><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="suspension-note">RMS uses the first 2 s. Settling is measured after bump exit against ±2% of the run’s peak body displacement. Total tire load is the static load plus the report’s linear tire force. This equation can return a negative load for some combined settings.</p>
+      <p class="suspension-check"><strong>Baseline verification.</strong> All six metrics for both springs match the <a href="#report-table-4">original Table 4</a> at its displayed precision.</p>
+    </div>
+  </section>
+
+  <section class="suspension-section" id="models" aria-labelledby="models-title">
+    <div class="suspension-section-heading">
+      <h2 id="models-title">Mechanical Models</h2>
+      <p>The two-degree-of-freedom model describes one corner of a vehicle. The sprung mass is the share of the vehicle supported by that corner’s suspension. The unsprung mass includes the wheel, tire, and parts that move with the wheel.</p>
+    </div>
+
+    <figure class="suspension-figure suspension-figure-narrow">
+      <a href="{{ figures | append: 'quarter-car-model.png' | relative_url }}"><img src="{{ figures | append: 'quarter-car-model.png' | relative_url }}" alt="Sprung mass m s is connected to unsprung mass m u by a spring and a damper in parallel. The tire spring connects unsprung mass to the road." width="1047" height="519" loading="lazy"></a>
+      <figcaption>Fig. 1. Two-degree-of-freedom quarter-car model. The suspension spring represents either the coil or the sealed air chamber.</figcaption>
+    </figure>
+
+    <p>Body displacement <var>z<sub>s</sub></var>, wheel displacement <var>z<sub>u</sub></var>, and road height <var>r</var> are positive upward. Suspension compression <var>q</var> is positive when the wheel moves upward relative to the body. Gravity and the initial spring force cancel at the static equilibrium about which the equations are written.</p>
+    <div class="suspension-equations">
+      <img src="{{ figures | append: 'force-balance.png' | relative_url }}" alt="Equations 1 and 2. q = z sub u minus z sub s. F = k q plus c q dot. m sub s times z sub s double dot = F. m sub u times z sub u double dot = k sub t times (r minus z sub u) minus F." width="597" height="162" loading="lazy">
+    </div>
+    <p>The suspension force acts upward on the body and downward on the wheel when positive. Both suspensions use the same masses, linear tire spring, and nominal damping.</p>
+
+    <div class="suspension-table" tabindex="0" role="region" aria-label="Report table 1">
+      <table>
+        <caption>Table 1. Common vehicle parameters and baseline coil rate [2]</caption>
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Sprung mass <var>m<sub>s</sub></var></td><td>300 kg</td><td>Unsprung mass <var>m<sub>u</sub></var></td><td>60 kg</td></tr>
+          <tr><td>Coil rate <var>k</var></td><td>16.00 kN/m</td><td>Tire rate <var>k<sub>t</sub></var></td><td>190.0 kN/m</td></tr>
+          <tr><td>Damping coefficient <var>c</var></td><td>1,000 N·s/m</td><td>Gravity <var>g</var></td><td>9.81 m/s²</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>State-Space Model</h3>
+    <p>The four states are body and wheel position and velocity. The outputs are body displacement, body acceleration, suspension compression, and change in tire load. The input is road height, <var>u</var>(<var>t</var>) = <var>r</var>(<var>t</var>). The <var>D</var> matrix carries the direct effect of road height on tire force. [3]</p>
+
+    <figure class="suspension-equations">
+      <a href="{{ figures | append: 'state-space.png' | relative_url }}"><img src="{{ figures | append: 'state-space.png' | relative_url }}" alt="Equations 3 and 4. The states are body displacement, body velocity, wheel displacement, and wheel velocity, in that order. A has rows (0, 1, 0, 0), (−k/m s, −c/m s, k/m s, c/m s), (0, 0, 0, 1), and (k/m u, c/m u, −(k+k t)/m u, −c/m u). B is (0, 0, 0, k t/m u). C has rows (1, 0, 0, 0), (−k/m s, −c/m s, k/m s, c/m s), (−1, 0, 1, 0), and (0, 0, −k t, 0). D is (0, 0, 0, k t)." width="741" height="666" loading="lazy"></a>
+    </figure>
+
+    <h3>Sealed Air Spring and Linearization</h3>
+    <p>The sealed chamber has constant effective area and a polytropic exponent of 1.30. The gas law uses absolute pressure. At equilibrium the air spring’s gauge force supports the sprung mass, so the model subtracts that initial force to obtain the incremental force. [4]</p>
+    <div class="suspension-equations">
+      <img src="{{ figures | append: 'air-gas-law.png' | relative_url }}" alt="Equation 5. V(q) = V sub 0 minus A sub e times q. p(q) = p sub 0 times [V sub 0 divided by V(q)] raised to n." width="639" height="99" loading="lazy">
+      <img src="{{ figures | append: 'air-incremental-force.png' | relative_url }}" alt="p sub 0 = atmospheric pressure + m sub s times g divided by A sub e = 297.525 kilopascals absolute. F sub a(q) = A sub e times (p(q) minus p sub 0). F = F sub a(q) plus c q dot." width="639" height="186" loading="lazy">
+    </div>
+    <p>The first-order Taylor expansion at ride height gives the equivalent stiffness used for the linear state-space and frequency-response analysis. [5]</p>
+    <div class="suspension-equations">
+      <img src="{{ figures | append: 'air-linearization.png' | relative_url }}" alt="Equation 6. F sub a(q) is approximately F sub a(0) plus the force slope at zero times q. F sub a(0) = 0. The slope k air = n times p sub 0 times A sub e squared divided by V sub 0 = 11.603 kilonewtons per meter, giving F sub a(q) approximately k air times q." width="903" height="231" loading="lazy">
+    </div>
+
+    <div class="suspension-table" tabindex="0" role="region" aria-label="Report table 2">
+      <table>
+        <caption>Table 2. Air chamber and environment assumptions</caption>
+        <thead><tr><th scope="col">Effective area <var>A<sub>e</sub></var></th><th scope="col">Ride-height volume <var>V<sub>0</sub></var></th><th scope="col">Exponent <var>n</var></th><th scope="col">Atmospheric pressure</th></tr></thead>
+        <tbody><tr><td>0.0150 m²</td><td>7.50 L</td><td>1.30</td><td>101.325 kPa</td></tr></tbody>
+      </table>
+    </div>
+
+    <figure class="suspension-figure">
+      <a href="{{ figures | append: 'spring-force.png' | relative_url }}"><img src="{{ figures | append: 'spring-force.png' | relative_url }}" alt="Incremental force versus compression for the coil, sealed air chamber, and air spring’s tangent at ride height." width="1296" height="510" loading="lazy"></a>
+      <figcaption>Fig. 2. Incremental spring force. The curve steepens in compression as the air chamber volume decreases.</figcaption>
+    </figure>
+    <p>The linear approximation is most accurate near equilibrium. Increasing chamber volume decreases the equilibrium air spring stiffness.</p>
+  </section>
+
+  <section class="suspension-section" id="report-results" aria-labelledby="report-results-title">
+    <div class="suspension-section-heading">
+      <h2 id="report-results-title">Original Report Results</h2>
+      <p>Results from the MAE 3260 final group report, including frequency analysis, the baseline bump, and parameter sweeps.</p>
+    </div>
+
+    <h3>Frequency Response</h3>
+    <p>The state matrix has two stable modes for each suspension. Damped frequency comes from the imaginary part of each pole. The damping ratio is the negative real part divided by the pole magnitude.</p>
+    <div class="suspension-equations">
+      <img src="{{ figures | append: 'modal-equations.png' | relative_url }}" alt="Damped frequency equals the absolute imaginary part of lambda divided by 2 pi. The damping ratio equals the negative real part of lambda divided by the absolute value of lambda." width="486" height="111" loading="lazy">
+    </div>
+
+    <div class="suspension-table" tabindex="0" role="region" aria-label="Report table 3">
+      <table>
+        <caption>Table 3. Poles, damped frequencies, and modal damping ratios</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Mode</th><th scope="col">Poles (s⁻¹)</th><th scope="col">Damped <var>f</var> (Hz)</th><th scope="col">Damping ratio</th></tr></thead>
+        <tbody>
+          <tr><td>Coil</td><td>Body bounce</td><td>−1.432 ± j6.914</td><td>1.10</td><td>0.203</td></tr>
+          <tr><td>Coil</td><td>Wheel hop</td><td>−8.568 ± j57.570</td><td>9.16</td><td>0.147</td></tr>
+          <tr><td>Linear air</td><td>Body bounce</td><td>−1.499 ± j5.895</td><td>0.94</td><td>0.246</td></tr>
+          <tr><td>Linear air</td><td>Wheel hop</td><td>−8.501 ± j56.908</td><td>9.06</td><td>0.148</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="suspension-figure">
+      <a href="{{ figures | append: 'bode-response.png' | relative_url }}"><img src="{{ figures | append: 'bode-response.png' | relative_url }}" alt="Bode magnitude and phase comparing the coil and linearized air spring across sinusoidal road input frequencies." width="1278" height="696" loading="lazy"></a>
+      <figcaption>Fig. 3. Bode plots of body displacement relative to road height.</figcaption>
+    </figure>
+    <p>For sinusoidal road input, the linearized air spring reduced the peak response from 8.85 dB to 7.45 dB and shifted the peak from 1.09 Hz to 0.92 Hz. [6]</p>
+
+    <h3>Road Bump Response</h3>
+    <p>Both suspensions started at rest and traveled over a 50 mm raised-cosine bump in 0.20 s. The report solved the equations in Python at a 0.5 ms time step using the nonlinear force for the air spring.</p>
+    <div class="suspension-equations">
+      <img src="{{ figures | append: 'road-input.png' | relative_url }}" alt="Equation 7. r(t) = H divided by 2 times [1 minus cosine of 2 pi t divided by T] for t between zero and T inclusive. The road height is zero otherwise." width="864" height="102" loading="lazy">
+    </div>
+    <p>RMS body acceleration was calculated over the first 2 seconds. Settling was timed from bump exit until body displacement stayed within ±2% of its peak relative to equilibrium. Total tire load includes the static load and the change in tire force.</p>
+
+    <figure class="suspension-figure">
+      <a href="{{ figures | append: 'bump-response.png' | relative_url }}"><img src="{{ figures | append: 'bump-response.png' | relative_url }}" alt="Baseline coil and nonlinear air time histories for body displacement, body acceleration, suspension compression, and total tire load." width="1320" height="735" loading="lazy"></a>
+      <figcaption>Fig. 4. Responses to the baseline bump. Shading marks the 0.20 s road input. Right-hand plots show the first 0.8 s.</figcaption>
+    </figure>
+
+    <div class="suspension-table" id="report-table-4" tabindex="0" role="region" aria-label="Report table 4">
+      <table>
+        <caption>Table 4. Comparison on the 50 mm bump at the baseline settings</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Coil spring</th><th scope="col">Nonlinear air</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Peak body displacement (mm)</th><td>28.50</td><td>26.08</td></tr>
+          <tr><th scope="row">Peak body acceleration (m/s²)</th><td>4.90</td><td>4.61</td></tr>
+          <tr><th scope="row">RMS body acceleration (m/s²)</th><td>1.113</td><td>1.009</td></tr>
+          <tr><th scope="row">Peak suspension travel (mm)</th><td>49.89</td><td>51.16</td></tr>
+          <tr><th scope="row">Minimum total tire load (kN)</th><td>1.116</td><td>0.965</td></tr>
+          <tr><th scope="row">Body settling after bump exit (s)</th><td>2.80</td><td>2.38</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The air spring reduced RMS body acceleration by 9.3% and settled 0.42 s sooner. It used 1.27 mm more suspension travel. The coil spring maintained a higher minimum tire load.</p>
+
+    <h3>Parameter Effects</h3>
+    <p>The report varied one parameter at a time with the same road input. Varying the air chamber volume kept the static supporting force constant.</p>
+
+    <div class="suspension-table" tabindex="0" role="region" aria-label="Report table 5">
+      <table>
+        <caption>Table 5. Effect of spring rate at 1,000 N·s/m</caption>
+        <thead><tr><th scope="col">Spring setting</th><th scope="col">Rate (kN/m)</th><th scope="col">RMS <var>a<sub>s</sub></var> (m/s²)</th><th scope="col">Peak travel (mm)</th></tr></thead>
+        <tbody>
+          <tr><td>Coil</td><td>12.00</td><td>1.005</td><td>51.4</td></tr>
+          <tr><td>Coil</td><td>16.00</td><td>1.113</td><td>49.9</td></tr>
+          <tr><td>Coil</td><td>20.00</td><td>1.252</td><td>48.4</td></tr>
+          <tr><td>Air, 5 L</td><td>17.41</td><td>1.198</td><td>48.5</td></tr>
+          <tr><td>Air, 7.5 L</td><td>11.60</td><td>1.009</td><td>51.2</td></tr>
+          <tr><td>Air, 10 L</td><td>8.70</td><td>0.948</td><td>52.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Decreasing coil stiffness or increasing air chamber volume reduced RMS body acceleration and increased suspension travel.</p>
+
+    <div class="suspension-table" tabindex="0" role="region" aria-label="Report table 6">
+      <table>
+        <caption>Table 6. Effect of damping at the baseline spring settings</caption>
+        <thead><tr><th scope="col"><var>c</var> (N·s/m)</th><th scope="col">RMS <var>a<sub>s</sub></var> (m/s²)<br>Coil / air</th><th scope="col">Peak travel (mm)<br>Coil / air</th><th scope="col">Settling (s)<br>Coil / air</th></tr></thead>
+        <tbody>
+          <tr><td>650</td><td>0.991 / 0.834</td><td>53.3 / 54.7</td><td>4.21 / 3.91</td></tr>
+          <tr><td>1,000</td><td>1.113 / 1.009</td><td>49.9 / 51.2</td><td>2.80 / 2.38</td></tr>
+          <tr><td>1,600</td><td>1.426 / 1.367</td><td>45.1 / 46.1</td><td>1.54 / 1.34</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Increasing damping reduced settling time and peak suspension travel and increased RMS body acceleration in both suspensions.</p>
+
+    <h3>Matched Spring Rate</h3>
+    <p>At a matched equilibrium stiffness of 16.00 kN/m, the linear models gave identical bump responses. The maximum body displacement difference between the linear and nonlinear air models was 4.5% of the nonlinear peak for a 25 mm bump and 11.8% for a 65 mm bump. The linear approximation became less accurate as bump height increased.</p>
+  </section>
+
+  <section class="suspension-section" id="conclusion" aria-labelledby="conclusion-title">
+    <div class="suspension-section-heading">
+      <h2 id="conclusion-title">Conclusion</h2>
+    </div>
+    <p>For the baseline bump, the air spring reduced body acceleration and settling time, while the coil spring required less suspension travel and maintained a higher minimum tire load. By varying spring stiffness and damping, we found that improving ride comfort can come at the cost of increased suspension travel. One advantage of air suspension is that its stiffness can be adjusted to better accommodate changes in vehicle load [4].</p>
+    <details class="suspension-references">
+      <summary>References from the report</summary>
+      <ol>
+        <li>Cornell University, “Group Work 6F: Passive Suspension Design,” MAE 3260, Fall 2026. Canvas course handout.</li>
+        <li>MathWorks, “Robust Control of Active Suspension,” MATLAB and Simulink documentation.</li>
+        <li>Cornell University, “State Space Miscellaneous Notes,” MAE 3260, Spring 2020. Canvas course notes.</li>
+        <li>Firestone Industrial Products, <cite>Airail Air Springs</cite>, engineering manual, pp. 17–19.</li>
+        <li>Cornell University, “Linearization Notes,” MAE 3260, Spring 2016. Canvas course notes.</li>
+        <li>Cornell University, “Group Work 6W: Bode Plots,” MAE 3260, Fall 2026. Canvas course handout.</li>
+      </ol>
+    </details>
+  </section>
+
+  <a class="back-arrow suspension-back" href="{{ '/projects/' | relative_url }}"><i class="bi bi-arrow-left-circle-fill" aria-hidden="true"></i> Back to Projects</a>
+</article>

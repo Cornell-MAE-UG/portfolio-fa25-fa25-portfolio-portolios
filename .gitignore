@@ -32,3 +32,6 @@ Gemfile.lock
 
 # VS Code specific settings
 .vscode/
+
+# Local reference materials, excluded from the published site
+_private/
