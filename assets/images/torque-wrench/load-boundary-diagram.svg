@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">Torque wrench finite element load and boundary conditions</title>
+  <desc id="desc">Schematic of a 20 inch handle attached to a fixed drive head. A 30 pound force is applied perpendicular to the handle at its far end, producing 600 inch pounds of torque. The upper 0.4 inches of the drive is clamped.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#d64b3c"/></marker>
+    <marker id="dim" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse"><path d="M0,5 L10,0 L10,10 z" fill="#315c75"/></marker>
+  </defs>
+  <rect width="1100" height="470" rx="20" fill="#f5f8fa"/>
+  <text x="55" y="55" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#17374c">ANSYS static structural setup (schematic)</text>
+  <text x="55" y="88" font-family="Arial,sans-serif" font-size="17" fill="#526776">Load and support reconstructed from the assignment and design notes; schematic, not an ANSYS screenshot.</text>
+  <!-- clamp and drive -->
+  <rect x="105" y="167" width="68" height="116" rx="8" fill="#7d96a5" stroke="#29495d" stroke-width="3"/>
+  <rect x="126" y="178" width="25" height="92" fill="#f5f8fa" stroke="#29495d" stroke-width="2"/>
+  <path d="M78 168 h28 M78 184 h28 M78 200 h28 M78 216 h28 M78 232 h28 M78 248 h28 M78 264 h28 M78 280 h28" stroke="#29495d" stroke-width="4"/>
+  <text x="58" y="321" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#17374c">Fixed support</text>
+  <text x="58" y="346" font-family="Arial,sans-serif" font-size="16" fill="#526776">upper 0.4 in of drive clamped</text>
+  <!-- lever -->
+  <path d="M173 221 L912 221" stroke="#315c75" stroke-width="28" stroke-linecap="round"/>
+  <path d="M175 221 L910 221" stroke="#bdd2dd" stroke-width="3" stroke-dasharray="12 10"/>
+  <circle cx="912" cy="221" r="10" fill="#17374c"/>
+  <text x="405" y="188" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#17374c">20 in lever arm</text>
+  <line x1="180" y1="133" x2="900" y2="133" stroke="#315c75" stroke-width="2.5" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <line x1="180" y1="142" x2="180" y2="204" stroke="#315c75" stroke-width="2"/>
+  <line x1="900" y1="142" x2="900" y2="204" stroke="#315c75" stroke-width="2"/>
+  <line x1="912" y1="232" x2="912" y2="367" stroke="#d64b3c" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="930" y="301" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#b33b30">F = 30 lbf</text>
+  <text x="930" y="328" font-family="Arial,sans-serif" font-size="17" fill="#526776">perpendicular to handle</text>
+  <path d="M209 300 C253 375 352 385 393 315" fill="none" stroke="#3e8a69" stroke-width="4" marker-end="url(#dim)"/>
+  <text x="228" y="410" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#286347">T = F L = 30 × 20 = 600 in·lbf</text>
+  <text x="55" y="451" font-family="Arial,sans-serif" font-size="14" fill="#667985">For comparison with the solver model, confirm the exact selected face/direction and the drive clamp extent in the ANSYS setup.</text>
+</svg>

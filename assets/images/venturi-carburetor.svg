@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Venturi carburetor sizing</title>
+<desc id="desc">Carburetor cross section showing air accelerating through a 15 millimeter throat, with the fuel pickup opening at the throat.</desc>
+<rect width="1200" height="675" rx="28" fill="#111b2b"/>
+<circle cx="1090" cy="90" r="180" fill="#1b3651" opacity=".55"/>
+<text x="72" y="82" fill="#8dcaff" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">FLUID MECHANICS DESIGN</text>
+<text x="72" y="140" fill="#f5f8fc" font-family="Arial,sans-serif" font-size="40" font-weight="700">VENTURI CARBURETOR</text>
+<text x="74" y="177" fill="#afc1d5" font-family="Arial,sans-serif" font-size="19">Measured geometry sets airflow and fuel suction</text>
+<path d="M86 250 C260 250 345 301 470 318 H714 C839 301 924 250 1090 250 V408 C924 408 839 357 714 340 H470 C345 357 260 408 86 408 Z" fill="#1b3550" stroke="#8ba4bd" stroke-width="4"/>
+<path d="M112 329 H1060" stroke="#58b9ff" stroke-width="5" stroke-linecap="round"/>
+<path d="m1050 317 18 12-18 12" fill="none" stroke="#58b9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315 315v28m-8-19 8-9 8 9m-8 10 8 9-8 9" fill="none" stroke="#8dcaff" stroke-width="3"/>
+<path d="M587 321v16m-8-9 8-9 8 9m-8 0 8 9-8 9" fill="none" stroke="#8dcaff" stroke-width="3"/>
+<path d="M790 315v28m-8-19 8-9 8 9m-8 10 8 9-8 9" fill="none" stroke="#8dcaff" stroke-width="3"/>
+<text x="116" y="230" fill="#d7e5f2" font-family="Arial,sans-serif" font-size="18">25 mm inlet</text>
+<text x="515" y="295" fill="#f5f8fc" font-family="Arial,sans-serif" font-size="18" font-weight="700">15 mm throat</text>
+<text x="932" y="230" fill="#d7e5f2" font-family="Arial,sans-serif" font-size="18">to engine</text>
+<path d="M610 574 V369 Q610 345 632 345 H657" fill="none" stroke="#f0a85a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 371v-43m-10 13 10-13 10 13" fill="none" stroke="#ffc47a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="555" y="518" width="195" height="74" rx="14" fill="#3c3026" stroke="#a9784c" stroke-width="2"/>
+<text x="652" y="547" text-anchor="middle" fill="#fff0df" font-family="Arial,sans-serif" font-size="18" font-weight="700">0.8 mm MAIN JET</text>
+<text x="652" y="573" text-anchor="middle" fill="#e6c8aa" font-family="Arial,sans-serif" font-size="15">fuel pickup at throat</text>
+<rect x="792" y="475" width="330" height="124" rx="18" fill="#17283d" stroke="#334b65" stroke-width="2"/>
+<text x="824" y="513" fill="#9eb2c7" font-family="Arial,sans-serif" font-size="16">SIZING COMPARISON</text>
+<text x="824" y="553" fill="#f5f8fc" font-family="Arial,sans-serif" font-size="27" font-weight="700">10% narrower throat</text>
+<text x="824" y="581" fill="#8dcaff" font-family="Arial,sans-serif" font-size="20">≈ 60% more ideal suction</text>
+<text x="72" y="628" fill="#71869e" font-family="Arial,sans-serif" font-size="15">25 mm INLET  •  15 mm VENTURI  •  16 mm THROTTLE BORE</text>
+</svg>
