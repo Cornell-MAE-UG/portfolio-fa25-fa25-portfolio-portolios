@@ -1,1 +1,37 @@
+---
+layout: project
+title: 
+description: Reflection of the Boeing 737 Crash
+image: /assets/images/Screenshot 2026-03-10 102923.png
+---
+Boeing introduced the Maneuvering Characteristics Augmentation System (MCAS) on the 737 MAX to help maintain consistent handling at elevated angles of attack. In its original design, MCAS could rely on input from a single angle-of-attack sensor and repeatedly command nose-down stabilizer trim if that sensor gave an erroneously high reading. Pilots received limited information about MCAS, yet the aircraft’s safety assessment assumed they could recognize and respond promptly to unintended stabilizer movement. These vulnerabilities contributed to the crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302. [1, 2] 
 
+Identifying Practical Constraints
+Organizational pressure and professional risk:
+Reopening the safety assessment could have delayed certification and affected Boeing’s commitments to customers. 
+Engineers with limited authority may have feared that challenging the schedule would jeopardize their standing or job security. [2]
+Information silos and delegated oversight. 
+Engineers working on individual subsystems may have understood one failure mode without seeing how MCAS, cockpit alerts, and pilot training interacted. 
+Delegated certification also made it reasonable for an engineer to assume another team or the FAA had reviewed issues outside their assignment. 
+These constraints limited what individuals could recognize or substantiate and increased the responsibility of leaders with access to the full safety analysis. [1–3]
+
+Avoiding Ethical Problems
+Individual level: 
+Train engineers to document the failure scenario, its potential consequences, and the evidence needed to resolve it. 
+Give them a named safety contact outside their reporting chain so they can raise concerns when their direct manager is under schedule pressure. [2, 3]
+Organizational level: 
+Give an independent safety board authority to pause certification work. Changes to MCAS authority or activation logic should trigger a joint review by flight controls, system safety, and pilot training teams. 
+Simulator tests should expose crews to realistic combinations of alerts and trim commands without warning them which failure to expect. [1, 2]
+Systemic level. Require direct FAA review of flight-control changes that increase software authority or rely on timely pilot intervention. 
+Sharing the safety findings and training requirements with international regulators would allow them to scrutinize the same assumptions before approving the aircraft for service. [1, 2]
+
+References
+National Transportation Safety Board, Assumptions Used in the Safety Assessment Process and the Effects of Multiple Alerts and Indications on Pilot Performance, Safety Recommendation Report ASR-19-01, 2019.
+U.S. House Committee on Transportation and Infrastructure, The Design, Development & Certification of the Boeing 737 MAX, Final Committee Report, 2020.
+ASME, Code of Ethics of Engineers, Society Policy P-15.7.
+
+
+<iframe
+width="100%"
+height="800px">
+</iframe>
