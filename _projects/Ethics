@@ -2,6 +2,7 @@
 layout: project
 title: 
 description: Reflection of the Boeing 737 Crash
+image: assets/images/Screenshot 2026-12-11 232045.png
 ---
 Boeing introduced the Maneuvering Characteristics Augmentation System (MCAS) on the 737 MAX to help maintain consistent handling at elevated angles of attack. In its original design, MCAS could rely on input from a single angle-of-attack sensor and repeatedly command nose-down stabilizer trim if that sensor gave an erroneously high reading. Pilots received limited information about MCAS, yet the aircraft’s safety assessment assumed they could recognize and respond promptly to unintended stabilizer movement. These vulnerabilities contributed to the crashes of Lion Air Flight 610 and Ethiopian Airlines Flight 302. [1, 2] 
 
