@@ -1,0 +1,21 @@
+---
+layout: project
+title: Fluids Lab Report
+description:
+technologies: []
+image: /assets/images/blade-front.png
+---
+
+<p>Our team designed and tested a small three-bladed wind turbine using a NACA 4412 airfoil. The goal was to extract as much power as possible at 4.6 m/s, the mean of the specified Weibull wind distribution (k = 5, c = 5 m/s). Key constraints included a maximum blade length of 6" on a 1" radius hub, an operating speed below 2000 rpm, limits on free-spin speed, torque and power, and a safety factor against yield of at least 3.</p>
+
+
+
+<p>We chose a gentle linear taper, from a 2" chord at the root to 1" at the tip, to add area near the tip, where much of the torque is generated. We set an 8° design angle of attack, slightly below the peak lift-to-drag angle, to limit flow separation, and used 1500 rpm as the initial design speed. A Python script calculated chord and pitch at 20 spanwise stations, which made iteration easy. We then used a MATLAB blade element model with XFOIL data (Re = 50,000) to evaluate performance and stress. It predicted a peak at 1418 rpm and a safety factor above 30.</p>
+
+<img src="{{ '/assets/images/blade-side.png' | relative_url }}" alt="Side view of turbine blade CAD geometry" style="max-width: 100%;">
+
+<p>In the wind tunnel, we ran a free-spin test, then increased brake load in steps at 4, 4.6 and 5 m/s, recording rpm and torque to build power curves and calculate tip speed ratio. At 4.6 m/s, the turbine reached a peak of 2.04 W at 1401 rpm (tip speed ratio 5.67), with no significant vibration. The 5 m/s run was stopped early when output exceeded the torque brake's 2 W limit. Future iterations should treat that limit as a design constraint.</p>
+
+<img src="{{ '/assets/images/graph3.png' | relative_url }}" alt="Power curve for three different wind speeds" style="max-width: 100%;">
+
+<p>My contributions: I focused on the design process. I decided the relevant design parameters, derived the formula for pitch, and selected our design RPM. The bulk of my time was spent developing the Python script used to export a csv file containing our blade geometry based on the design and environmental parameters. See section 3 of the <a href="{{ '/assets/4272 Design Report.pdf' | relative_url }}">report</a> for a full summary of my work.</p>
