@@ -8,12 +8,12 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : Your Name
+title                    : Profile
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
-name                     : Your Name
-description              : Your Name - Projects and CV 
-baseurl                  : "" # Set this to your repo name 
+name                     : Wasif Atcha
+description              : Linear Actuator Design - Projects and CV 
+baseurl                  : "/fa25-portfolio-wa79" # Set this to your repo name 
 
 # Theme and Style
 theme: jekyll-theme-minimal
@@ -36,7 +36,7 @@ collections:
 markdown: kramdown
 kramdown:
   input: GFM
-
+  math_engine: mathjax
 # Plugins (previously gems:)
 plugins:
   - jekyll-feed
