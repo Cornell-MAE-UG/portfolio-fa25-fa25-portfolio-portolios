@@ -8,16 +8,22 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : Your Name
+title                    : Benjamin Hur
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
-name                     : Your Name
-description              : Your Name - Projects and CV 
-baseurl                  : "" # Set this to your repo name 
+name                     : Benjamin Hur
+description              : Benjamin Hur - Projects and CV 
+baseurl                  : "/fa25-portfolio-BenHur210" # Set this to your repo name 
 
 # Theme and Style
 theme: jekyll-theme-minimal
-color_scheme: light # light/default, dark, or aqua
+color_scheme: light   # light or dark
+accent_color: "#2563eb"   # any hex color: links, buttons, tags
+
+# Contact links (shown as icons in the footer). Leave blank to hide one.
+email: hh785@cornell.edu
+github_username: BenHur210
+linkedin_url: ""   # paste your full LinkedIn profile URL here
 
 sass:
   style: compressed
